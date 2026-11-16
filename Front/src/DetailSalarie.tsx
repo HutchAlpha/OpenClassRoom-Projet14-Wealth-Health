@@ -22,35 +22,23 @@ interface Employee {
 }
 
 export default function DetailSalarie() {
-   const [employees, setEmployees] = useState<Employee[]>([]);
+    const [employees, setEmployees] = useState<Employee[]>([]);
 
     const user = useSelector((state: any) => state.bank.user);
-    const adress = useSelector((state: any) => state.bank.adress);
 
     console.log('Données salarié récupérées :', user);
-    console.log('Adresse récupérée :', adress);
 
     try {
         useEffect(() => {
-            if (user !== null && adress !== null) {
-                const employeeData: Employee = {
-                    firstName: user.firstName,
-                    lastName: user.lastName,
-                    startDate: user.startDate,
-                    department: user.department,
-                    dateOfBirth: user.dateOfBirth,
-                    street: adress.street,
-                    city: adress.city,
-                    state: adress.state,
-                    zipCode: adress.zipCode
-                };
-                setEmployees([employeeData]);
-            }
-        }, [user, adress]);
+                console.log('Données salarié récupérées :', user);
+                    if (user) {
+                        setEmployees([user]);
+                    }
+        }, [user]);
     } catch (error) {
         console.error('Erreur lors de la récupération des données :', error);
     }
-
+    console.log(employees.length,employees);
     return (
         <div className="detail-salarie">
             <h2 className="detail-salarie__title">Current Employees</h2>
@@ -58,7 +46,7 @@ export default function DetailSalarie() {
                 <p className="detail-salarie__empty">No employees found</p>
             ) : (
                 <div className="detail-salarie__table-container" role="region" aria-label="Liste des salariés, défilement horizontal possible" tabIndex={0}>
-                    <DataTable data={employees} className="display detail-salarie__table">
+                    <DataTable data={employees} className="detail-salarie__table display ">
                         <Column title="First Name" data="firstName" />
                         <Column title="Last Name" data="lastName" />
                         <Column title="Start Date" data="startDate" />

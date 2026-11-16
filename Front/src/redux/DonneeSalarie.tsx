@@ -8,9 +8,7 @@ const DonneeSalarie = createSlice({
             firstName: null,
             lastName: null,
             dateOfBirth : null,
-            startDate : null
-        },
-        adress: {
+            startDate : null,
             street : null,
             city : null,
             state : null,
@@ -24,15 +22,11 @@ const DonneeSalarie = createSlice({
         GestionUser(state, action) {
             state.user = action.payload
         },
-
-        GestionAdress(state, action) {
-            state.adress = action.payload
-        },
     }
 })
 
 
-export const { GestionUser, GestionAdress} = DonneeSalarie.actions
+export const { GestionUser} = DonneeSalarie.actions
 
 
 export default DonneeSalarie.reducer
