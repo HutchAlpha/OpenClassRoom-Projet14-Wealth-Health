@@ -1,7 +1,7 @@
 import './scss/_View.scss';
 import { useState } from 'react';
 import { usStates } from "./Donnee/UsState.tsx";
-import {GestionUser} from './redux/DonneeSalarie.tsx';
+import {GestionSalarie} from './redux/DonneeSalarie.tsx';
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router';
 
@@ -45,17 +45,15 @@ export default function View() {
         console.log('Donnée Salarié récoltées :', FormDonneeEmployee);
 
         try {
-            dispatch(GestionUser(FormDonneeEmployee));
+            dispatch(GestionSalarie(FormDonneeEmployee));
             navigate('/salarie');
         } catch (error) {
             console.error('Erreur lors de la transmission des données dans le store :', error);
         }
-
     }
-
-
     EmployeeData();
     };
+
     return (
         <>
             <div className="view">

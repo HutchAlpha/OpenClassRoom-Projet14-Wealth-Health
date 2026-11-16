@@ -22,31 +22,27 @@ interface Employee {
 }
 
 export default function DetailSalarie() {
-    const [employees, setEmployees] = useState<Employee[]>([]);
+    const [Salarie, setSalarie] = useState<Employee[]>([]);
 
-    const user = useSelector((state: any) => state.bank.user);
+    //! Récupération des donnée du Store en tableau
+    const SalarieFromStore = useSelector(
+    (state: any) => state.bank.Salarie
+    );
 
-    console.log('Données salarié récupérées :', user);
+    console.log('Données salarié récupérées :', Salarie);
 
-    try {
-        useEffect(() => {
-                console.log('Données salarié récupérées :', user);
-                    if (user) {
-                        setEmployees([user]);
-                    }
-        }, [user]);
-    } catch (error) {
-        console.error('Erreur lors de la récupération des données :', error);
-    }
-    console.log(employees.length,employees);
+    useEffect(() => {
+        setSalarie(SalarieFromStore);
+    }, [SalarieFromStore]);
+
     return (
         <div className="detail-salarie">
-            <h2 className="detail-salarie__title">Current Employees</h2>
-            {employees.length === 0 ? (
-                <p className="detail-salarie__empty">No employees found</p>
+            <h2 className="detail-salarie__title">Current Employee</h2>
+            {Salarie.length === 0 ? (
+                <p className="detail-salarie__empty">No Employee found</p>
             ) : (
                 <div className="detail-salarie__table-container" role="region" aria-label="Liste des salariés, défilement horizontal possible" tabIndex={0}>
-                    <DataTable data={employees} className="detail-salarie__table display ">
+                    <DataTable data={Salarie} className="detail-salarie__table display ">
                         <Column title="First Name" data="firstName" />
                         <Column title="Last Name" data="lastName" />
                         <Column title="Start Date" data="startDate" />

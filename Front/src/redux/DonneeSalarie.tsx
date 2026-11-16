@@ -1,32 +1,30 @@
-import { createSlice } from "@reduxjs/toolkit";
+import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
+    interface Employee {
+        firstName: string;
+        lastName: string;
+        dateOfBirth: string;
+        startDate: string;
+        street: string;
+        city: string;
+        state: string;
+        zipCode: string;
+        department: string;
+    }
 
-const DonneeSalarie = createSlice({
-    name: "DonneeUser",
+    const DonneeSalarie = createSlice({
+    name: "DonneeEmployee",
+
     initialState: {
-        user: {
-            firstName: null,
-            lastName: null,
-            dateOfBirth : null,
-            startDate : null,
-            street : null,
-            city : null,
-            state : null,
-            zipCode : null,
-            department : null,
-        },
+        Salarie: [] as Employee[],
     },
 
-    reducers: { 
-        //! Données de l'utilisateur
-        GestionUser(state, action) {
-            state.user = action.payload
+    reducers: {
+        GestionSalarie(state, action: PayloadAction<Employee>) {
+        state.Salarie.push(action.payload);
         },
-    }
-})
+    },
+});
 
-
-export const { GestionUser} = DonneeSalarie.actions
-
-
-export default DonneeSalarie.reducer
+export const { GestionSalarie } = DonneeSalarie.actions;
+export default DonneeSalarie.reducer;
