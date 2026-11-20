@@ -9,6 +9,10 @@
         align-items: center;
     }
 
+    &__logo{
+        width: 30%;
+    }
+
     &__divTitreNav{
         display: flex;
         width: 70%;
@@ -61,6 +65,9 @@
         }
     }
 
-
-    
+    @media (max-width: 1024px) {
+        &__logo{
+            width: 50%;
+        }
+    }
 }

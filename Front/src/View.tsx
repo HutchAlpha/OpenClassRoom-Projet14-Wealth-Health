@@ -58,7 +58,7 @@ export default function View() {
         <>
             <div className="view">
                 <div className="view__form-container">
-                    <h2 className="view__title">Create Employee</h2>
+                    <h1 className="view__title">Create Employee</h1>
 
                     <form onSubmit={handleSubmit} action="#" id="create-employee" className="view__form">
                         <label htmlFor="first-name" className="view__label">First Name</label>

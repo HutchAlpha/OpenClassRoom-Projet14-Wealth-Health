@@ -37,7 +37,7 @@ export default function DetailSalarie() {
 
     return (
         <div className="detail-salarie">
-            <h2 className="detail-salarie__title">Current Employee</h2>
+            <h1 className="detail-salarie__title">Current Employee</h1>
             {Salarie.length === 0 ? (
                 <p className="detail-salarie__empty">No Employee found</p>
             ) : (

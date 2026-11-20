@@ -14,15 +14,15 @@
 
     &__title {
         margin: 0 0 1.5rem;
-        font-size: clamp(1.25rem, 3vw, 2rem);
+        color: #586f00;
         text-align: center;
-        overflow-wrap: anywhere;
     }
 
     &__empty {
         margin: 0;
         text-align: center;
         overflow-wrap: anywhere;
+        color: #586f00;
     }
 
     &__table-container {
@@ -74,7 +74,6 @@
     }
 
     @media (max-width: 600px) {
-        width: calc(100% - 1rem);
         margin: 1rem auto;
         padding: 1rem;
         border-radius: 8px;
