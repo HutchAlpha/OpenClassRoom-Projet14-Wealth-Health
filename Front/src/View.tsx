@@ -10,15 +10,17 @@ export default function View() {
     const dispatch = useDispatch()
     const navigate = useNavigate()
 
-        const [firstName, setFirstName] = useState('');
-        const [lastName, setLastName] = useState('');
-        const [dateOfBirth, setDateOfBirth] = useState('');
-        const [startDate, setStartDate] = useState('');
-        const [street, setStreet] = useState('');
-        const [city, setCity] = useState('');
-        const [state, setState] = useState('');
-        const [zipCode, setZipCode] = useState('');
-        const [department, setDepartment] = useState('');
+    const [erreur, setErreur] = useState('');
+
+    const [firstName, setFirstName] = useState('');
+    const [lastName, setLastName] = useState('');
+    const [dateOfBirth, setDateOfBirth] = useState('');
+    const [startDate, setStartDate] = useState('');
+    const [street, setStreet] = useState('');
+    const [city, setCity] = useState('');
+    const [state, setState] = useState('');
+    const [zipCode, setZipCode] = useState('');
+    const [department, setDepartment] = useState('');
     
         
     const handleSubmit = (event) => {
@@ -38,9 +40,16 @@ export default function View() {
         };
 
         if (firstName === '' || lastName === '' || dateOfBirth === '' || startDate === '' || street === '' || city === '' || state === '' || zipCode === '' || department === '') {
-            console.error('Tous les champs sont requis !');
+            setErreur('Tous les champs sont requis !');
             return;
         }
+
+        if(startDate <= dateOfBirth){
+            setErreur("Veuillez inscrire réelement votre date de naissances !");
+            return;
+        }
+
+        setErreur('');
 
         console.log('Donnée Salarié récoltées :', FormDonneeEmployee);
 
@@ -48,7 +57,8 @@ export default function View() {
             dispatch(GestionSalarie(FormDonneeEmployee));
             navigate('/salarie');
         } catch (error) {
-            console.error('Erreur lors de la transmission des données dans le store :', error);
+            console.log('Erreur lors de la transmission des données dans le store :', error);
+            setErreur('Une erreur est survenue lors de l’enregistrement.');
         }
     }
     EmployeeData();
@@ -106,6 +116,12 @@ export default function View() {
                             <option value="human-resources">Human Resources</option>
                             <option value="legal">Legal</option>
                         </select>
+
+                        {erreur && (
+                            <p className="view__erreur" role="alert">
+                                {erreur}
+                            </p>
+                        )}
 
                         <button type="submit" id="SaveForm" className="view__save-button">Save</button>
                     </form>
