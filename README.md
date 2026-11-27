@@ -12,3 +12,15 @@ Pour le premier plugin DataTable (tableau)
 Github : https://github.com/DataTables/DataTables
 
 Tutoriel Doc : https://datatables.net/manual/components/react/quick-start
+
+
+Pour le deuxiéme plugin selectmenu, fait par moi même
+
+Github : https://github.com/HutchAlpha/SelectMenuPlugins 
+
+
+Pour le troisiéme plugin modal (ouvrir et fermer un menu) , HTML le fait déja trés bien pour gérer les calendrier
+
+Pour le dernier plugin DateTimePicker , HTML le fait déja trés bien pour gérer les calendrier
+
+
