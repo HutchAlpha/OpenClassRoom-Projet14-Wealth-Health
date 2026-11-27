@@ -3,7 +3,7 @@ import DonneeSalarie from "./DonneeSalarie.tsx";
 
 const store = configureStore({
   reducer: {
-    bank: DonneeSalarie
+    DonneeEmployee: DonneeSalarie
   }
 });
 

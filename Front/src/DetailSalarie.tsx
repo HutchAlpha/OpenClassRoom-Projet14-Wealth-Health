@@ -26,7 +26,7 @@ export default function DetailSalarie() {
 
     //! Récupération des donnée du Store en tableau
     const SalarieFromStore = useSelector(
-    (state: any) => state.bank.Salarie
+    (state: any) => state.DonneeEmployee.Salarie
     );
 
     console.log('Données salarié récupérées :', Salarie);
