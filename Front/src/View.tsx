@@ -104,9 +104,8 @@ export default function View() {
                             <label htmlFor="state" className="view__label">State</label>
 
                             <SelectMenuPlugins
-                                className="view__select"
                                 options={donneeSelecteurState}
-                                placeholder="Sélectionner une option"
+                                placeholder="Select a State"
                                 onChange={handleSelectState}
                             />
 
