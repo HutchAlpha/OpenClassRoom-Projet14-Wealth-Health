@@ -18,6 +18,15 @@ Pour le deuxiéme plugin selectmenu, fait par moi même
 
 Github : https://github.com/HutchAlpha/SelectMenuPlugins 
 
+# Instaler le plugin
+```bash
+npm install select-menu-plugin-par-hutch
+```
+
+# Update le plugin
+```bash
+npm install select-menu-plugin-par-hutch@latest
+```
 
 Pour le troisiéme plugin modal (ouvrir et fermer un menu) , HTML le fait déja trés bien pour gérer les calendrier
 

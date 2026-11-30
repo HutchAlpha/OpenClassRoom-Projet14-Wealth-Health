@@ -5,6 +5,7 @@ import {GestionSalarie} from './redux/DonneeSalarie.tsx';
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router';
 
+import { SelectMenuPlugins } from 'select-menu-plugin-par-hutch';
 
 export default function View() {
     const dispatch = useDispatch()
@@ -22,7 +23,14 @@ export default function View() {
     const [zipCode, setZipCode] = useState('');
     const [department, setDepartment] = useState('');
     
-        
+    const donneeSelecteurState = usStates.map((item) => item.name);
+    const donneeSelecteurDepartment = ['Sales', 'Marketing', 'Engineering', 'Human Resources', 'Legal'];
+
+    const handleSelectState = (valeurChoisie: string) => {
+        setState(valeurChoisie);
+        console.log('État sélectionné :', valeurChoisie);
+    };
+
     const handleSubmit = (event) => {
         event.preventDefault();
 
@@ -61,8 +69,9 @@ export default function View() {
             setErreur('Une erreur est survenue lors de l’enregistrement.');
         }
     }
+
     EmployeeData();
-    };
+};
 
     return (
         <>
@@ -93,29 +102,24 @@ export default function View() {
                             <input type="text" id="city" name="city" value={city} onChange={(e) => setCity(e.target.value)} className="view__input"/>
 
                             <label htmlFor="state" className="view__label">State</label>
-                            <select name="state" id="state" value={state} onChange={(e) => setState(e.target.value)} className="view__select">
-                                <option value="">Select a state</option>
 
-                                {usStates.map((state) => (
-                                    <option key={state.abbreviation} value={state.abbreviation}>
-                                        {state.name}
-                                    </option>
-                                ))}
-                            </select>
+                            <SelectMenuPlugins
+                                className="view__select"
+                                options={donneeSelecteurState}
+                                placeholder="Sélectionner une option"
+                                onChange={handleSelectState}
+                            />
 
                             <label htmlFor="zip-code" className="view__label">Zip Code</label>
                             <input type="number" id="zip-code" name="zip-code" value={zipCode} onChange={(e) => setZipCode(e.target.value)} className="view__input"/>
                         </fieldset>
 
                         <label htmlFor="department" className="view__label">Department</label>
-                        <select name="department" id="department" value={department} onChange={(e) => setDepartment(e.target.value)} className="view__select">
-                            <option value="">Select a department</option>
-                            <option value="sales">Sales</option>
-                            <option value="marketing">Marketing</option>
-                            <option value="engineering">Engineering</option>
-                            <option value="human-resources">Human Resources</option>
-                            <option value="legal">Legal</option>
-                        </select>
+                        <SelectMenuPlugins
+                            options={donneeSelecteurDepartment}
+                            placeholder="Select a department"
+                            onChange={(valeur) => setDepartment(valeur)}
+                        />
 
                         {erreur && (
                             <p className="view__erreur" role="alert">
