@@ -19,19 +19,19 @@ V - Tu dois aussi t'assurer que tout est cohérent au niveau du style. Pour cela
 (Voir Dossier Probleme-a-corriger dans Docs)
 
 Je dois : 
-- Créer 1 plugin qui doit être converti en composant React réutilisable, documenté et publié sur npm ou GitHub Packages ;
+V - Créer 1 plugin qui doit être converti en composant React réutilisable, documenté et publié sur npm ou GitHub Packages ;
 
-- les 3 autres peuvent être codés à la main ou remplacés par des librairies React existantes.
+V - les 3 autres peuvent être codés à la main ou remplacés par des librairies React existantes.
 (attention, lors de la conversion d'un plugin jQuery en un composant React, il faut garder à l'esprit de ne convertir que le code qui traite de la fonctionnalité réelle de l'interface utilisateur du plugin. Par exemple, si un plugin jQuery inclut du code AJAX, tu n’as pas besoin de le convertir. Si tu convertis un plugin jQuery pour une fenêtre modale, concentre-toi sur la création d'un composant React qui fonctionne comme une fenêtre modale, et rien d'autre)
 
-- Créer sa propre bibliothéque
+V - Créer sa propre bibliothéque
 
 ! attention pas utiliser de classes ! 
 ! Function doit être plus petit pour que se soit modulable ! 
 
 ## Tests de performance
 
-- A Réaliser :
+v - A Réaliser :
 tests de performance + fournisses des rapports.
 ( Lighthouse en comparant l'ancienne et la nouvelle application)
 
@@ -41,7 +41,7 @@ Un sur l'ancien projet (HRnet actuelle), puis un autre une fois sur l'applicatio
 
 ## Document ton conposant React !
 
-Tu dois écrire le Readme sur ton Plugin créer 
+V Tu dois écrire le Readme sur ton Plugin créer 
 
 ! chaque accessoire est destiné et comment il est utilisé !
 

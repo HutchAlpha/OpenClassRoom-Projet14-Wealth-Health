@@ -114,6 +114,7 @@ export default function View() {
                         </fieldset>
 
                         <label htmlFor="department" className="view__label">Department</label>
+                        
                         <SelectMenuPlugins
                             options={donneeSelecteurDepartment}
                             placeholder="Select a department"
