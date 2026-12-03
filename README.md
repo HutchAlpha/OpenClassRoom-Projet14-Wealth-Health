@@ -30,6 +30,6 @@ npm install select-menu-plugin-par-hutch@latest
 
 Pour le troisiéme plugin modal (ouvrir et fermer un menu) , HTML le fait déja trés bien pour gérer les calendrier
 
-Pour le dernier plugin DateTimePicker , HTML le fait déja trés bien pour gérer les calendrier
+Pour le dernier plugin DateTimePicker , HTML le fait déja trés bien pour la gestion des dates
 
 

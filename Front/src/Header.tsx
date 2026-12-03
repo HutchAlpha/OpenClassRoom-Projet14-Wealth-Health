@@ -18,7 +18,7 @@ export default function Header() {
                     <nav className="header__nav" aria-label="Navigation principale">
                         <ul className="header__nav-list">
                             <li><a href="/" className="header__nav-link">Home</a></li>
-                            <li><a href="/salarie" className="header__nav-link">Employee</a></li>
+                            <li><a href="/salaries" className="header__nav-link">Employees</a></li>
                         </ul>
                     </nav>
                 </div>

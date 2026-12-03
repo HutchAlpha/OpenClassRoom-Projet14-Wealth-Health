@@ -1,9 +1,9 @@
 import { configureStore } from "@reduxjs/toolkit";
-import DonneeSalarie from "./DonneeSalarie.tsx";
+import DonneeSalaries from "./DonneeSalaries.tsx";
 
 const store = configureStore({
   reducer: {
-    DonneeEmployee: DonneeSalarie
+    DonneeEmployee: DonneeSalaries
   }
 });
 
