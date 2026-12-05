@@ -1,3 +1,4 @@
+import { NavLink } from 'react-router';
 import logo from './assets/logo.png';
 import './scss/_Header.scss';
 
@@ -17,8 +18,8 @@ export default function Header() {
                 <div className="header__BarreNav">
                     <nav className="header__nav" aria-label="Navigation principale">
                         <ul className="header__nav-list">
-                            <li><a href="/" className="header__nav-link">Home</a></li>
-                            <li><a href="/salaries" className="header__nav-link">Employees</a></li>
+                            <li><NavLink to="/" className="header__nav-link">Home</NavLink></li>
+                            <li><NavLink to="/salaries" className="header__nav-link">Employees</NavLink></li>
                         </ul>
                     </nav>
                 </div>
