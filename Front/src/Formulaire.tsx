@@ -28,7 +28,6 @@ export default function Formulaire() {
 
     const handleSelectState = (valeurChoisie: string) => {
         setState(valeurChoisie);
-        console.log('État sélectionné :', valeurChoisie);
     };
 
     const handleSubmit = (event) => {
@@ -59,13 +58,11 @@ export default function Formulaire() {
 
         setErreur('');
 
-        console.log('Donnée Salarié récoltées :', FormDonneeSalaries);
 
         try {
             dispatch(AjoutDesSalarie(FormDonneeSalaries));
             navigate('/salaries');
         } catch (error) {
-            console.log('Erreur lors de la transmission des données dans le store :', error);
             setErreur('Une erreur est survenue lors de l’enregistrement.');
         }
     }

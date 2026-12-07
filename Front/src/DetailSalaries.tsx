@@ -29,7 +29,6 @@ export default function DetailSalaries() {
     (state: any) => state.DonneeEmployee.Salaries
     );
 
-    console.log('Données salarié récupérées :', Salaries);
 
     useEffect(() => {
         setSalaries(SalarieFromStore);
