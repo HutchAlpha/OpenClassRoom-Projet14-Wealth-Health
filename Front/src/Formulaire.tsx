@@ -47,12 +47,12 @@ export default function Formulaire() {
         };
 
         if (firstName === '' || lastName === '' || dateOfBirth === '' || startDate === '' || street === '' || city === '' || state === '' || zipCode === '' || department === '') {
-            setErreur('Tous les champs sont requis !');
+            setErreur('All fields are required !');
             return;
         }
 
         if(startDate <= dateOfBirth){
-            setErreur("Veuillez inscrire réelement votre date de naissances !");
+            setErreur("Please enter your actual date of birth !");
             return;
         }
 
@@ -63,7 +63,7 @@ export default function Formulaire() {
             dispatch(AjoutDesSalarie(FormDonneeSalaries));
             navigate('/salaries');
         } catch (error) {
-            setErreur('Une erreur est survenue lors de l’enregistrement.');
+            setErreur('An error occurred during saving, retry later !');
         }
     }
 

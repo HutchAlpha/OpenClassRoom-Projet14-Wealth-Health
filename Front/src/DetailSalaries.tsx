@@ -29,7 +29,6 @@ export default function DetailSalaries() {
     (state: any) => state.DonneeEmployee.Salaries
     );
 
-
     useEffect(() => {
         setSalaries(SalarieFromStore);
     }, [SalarieFromStore]);
