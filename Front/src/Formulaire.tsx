@@ -12,6 +12,7 @@ export default function Formulaire() {
     const navigate = useNavigate()
 
     const [erreur, setErreur] = useState('');
+    const [modalOuverte, setModalOuverte] = useState(false);
 
     const [firstName, setFirstName] = useState('');
     const [lastName, setLastName] = useState('');
@@ -33,7 +34,7 @@ export default function Formulaire() {
     const handleSubmit = (event) => {
         event.preventDefault();
 
-        async function EmployeeData() {
+        function EmployeeData() {
         const FormDonneeSalaries = {
             firstName: firstName.trim(),
             lastName: lastName.trim(),
@@ -61,7 +62,7 @@ export default function Formulaire() {
 
         try {
             dispatch(AjoutDesSalarie(FormDonneeSalaries));
-            navigate('/salaries');
+            setModalOuverte(true);
         } catch (error) {
             setErreur('An error occurred during saving, retry later !');
         }
@@ -128,7 +129,19 @@ export default function Formulaire() {
                     </form>
                 </div>
 
-                <div id="confirmation" className="formulaire__modal"></div>
+                {modalOuverte && (
+                    <div className="formulaire__modal-overlay">
+                        <div className="formulaire__modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+                            
+                            <h2 id="modal-title">Employee Created!</h2>
+
+                            <p>The employee has been successfully created.</p>
+
+                            <button type="button" onClick={() => navigate('/salaries')} className="formulaire__modal-button">Close</button>
+                        </div>
+                    </div>
+                )}
+                
             </div>
         </>
     );
