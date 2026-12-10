@@ -133,9 +133,9 @@ export default function Formulaire() {
                     <div className="formulaire__modal-overlay">
                         <div className="formulaire__modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
                             
-                            <h2 id="modal-title">Employee Created!</h2>
+                            <h2 id="modal-title">Employee Created</h2>
 
-                            <p>The employee has been successfully created.</p>
+                            <p>The employee has been successfully created !</p>
 
                             <button type="button" onClick={() => navigate('/salaries')} className="formulaire__modal-button">Close</button>
                         </div>

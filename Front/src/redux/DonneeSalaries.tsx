@@ -12,16 +12,25 @@ import { createSlice, PayloadAction } from "@reduxjs/toolkit";
         department: string;
     }
 
+    const SalariesStockes: Employee[] = JSON.parse(
+        localStorage.getItem("Salaries") || "[]"
+    );
+
     const DonneeSalaries = createSlice({
         name: "DonneeEmployee",
 
         initialState: {
-            Salaries: [] as Employee[],
+            Salaries: SalariesStockes,
         },
 
         reducers: {
             AjoutDesSalarie(state, action: PayloadAction<Employee>) {
                 state.Salaries.push(action.payload);
+
+                localStorage.setItem(
+                    "Salaries",
+                    JSON.stringify(state.Salaries)
+                );
             },
         },
     });
